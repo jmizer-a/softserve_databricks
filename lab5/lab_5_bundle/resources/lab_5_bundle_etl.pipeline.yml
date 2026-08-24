@@ -24,3 +24,8 @@ resources:
             path: ../src/01_bronze/wiki_bronze.ipynb
         - notebook:
             path: ../src/02_silver/wiki_silver.ipynb
+      configuration:
+        eh_secret_scope: "${var.eh_secret_scope}"
+        eh_secret_key: "${var.eh_secret_key}"
+        eh_namespace: "${var.eh_namespace}"
+        eh_name: "${var.eh_name}"

@@ -1,0 +1,3 @@
+# LAB 5 — Declarative Pipelines / Lakeflow (Week 5)
+## Standard notebooks and LDP approach comparison
+In classic spark notebooks we use imperative programming to define how the tasks will run, whereas in LDPs we use declarative programming to define the outcome of the pipeline (for example by using expectations). In the classic approach we have to manually wire together the infrastructure, set up checkpoints, implement SCD, etc. meanwhile LDP handles orchestration and other aspects automatically. Standard notebooks offer more flexibility and freedom, but are more difficult to set up and maintain than LDPs. LDPs require less boilerplate, but ultimately there may be cases where the classical approach cannot be substituted with them.
