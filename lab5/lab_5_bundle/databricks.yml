@@ -1,0 +1,48 @@
+bundle:
+  name: lab_5_bundle
+  uuid: 8962d230-b5a0-4410-b381-ec556573073b
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+  eh_secret_scope:
+    description: "Databricks Secret Scope name"
+    default: "default2"
+  eh_secret_key:
+    description: "Secret key for Event Hub connection string"
+    default: "jmizera-evh-cs"
+  eh_namespace:
+    description: "Azure Event Hub Namespace"
+  eh_name:
+    description: "Azure Event Hub instance name"
+
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-acd7f81e-3f4b.cloud.databricks.com
+    variables:
+      catalog: workspace
+      schema: jmizera_bronze
+      eh_namespace: "evhpl24databricks"
+      eh_name: "jmizera_evh"
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405604503619901.1.azuredatabricks.net
+      root_path: /Workspace/Users/jan.mizera.2005@softserve.academy/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: dbr_dev
+      schema: jmizera_bronze
+      eh_namespace: "evhpl24databricks"
+      eh_name: "jmizera_evh"
+    permissions:
+      - user_name: jan.mizera.2005@softserve.academy
+        level: CAN_MANAGE

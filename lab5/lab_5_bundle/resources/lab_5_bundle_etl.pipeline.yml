@@ -1,0 +1,31 @@
+
+resources:
+  pipelines:
+    lab_5_co2_pipeline:
+      name: "CO2_Lakeflow_Pipeline_${bundle.target}"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/01_bronze/co2_bronze.ipynb
+        - notebook:
+            path: ../src/02_silver/co2_silver.ipynb
+      configuration:
+        landing_zone_path: "/Volumes/${var.catalog}/${var.schema}/raw_data/landing/"
+        
+    lab_5_wiki_pipeline:
+      name: "Wikipedia_Stream_Lakeflow_Pipeline_${bundle.target}"
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/01_bronze/wiki_bronze.ipynb
+        - notebook:
+            path: ../src/02_silver/wiki_silver.ipynb
+      configuration:
+        eh_secret_scope: "${var.eh_secret_scope}"
+        eh_secret_key: "${var.eh_secret_key}"
+        eh_namespace: "${var.eh_namespace}"
+        eh_name: "${var.eh_name}"
