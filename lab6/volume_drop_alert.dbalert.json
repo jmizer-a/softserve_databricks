@@ -1,0 +1,35 @@
+{
+  "evaluation": {
+    "source": {
+      "name": "row_difference",
+      "display": "row_difference",
+      "aggregation": "AGGREGATION_UNSPECIFIED"
+    },
+    "comparison_operator": "LESS_THAN",
+    "threshold": {
+      "value": {
+        "double_value": 0.0
+      }
+    },
+    "notification": {
+      "retrigger_seconds": 0,
+      "notify_on_ok": false
+    }
+  },
+  "schedule": {
+    "quartz_cron_schedule": "3 0 12 * * ?",
+    "timezone_id": "Europe/Warsaw"
+  },
+  "query_lines": [
+    "SELECT ",
+    "  current_count,",
+    "  past_count,",
+    "  (current_count - past_count) AS row_difference",
+    "FROM (",
+    "  SELECT ",
+    "    (SELECT count(*) FROM jmizera_gold.co2_gold_fact_co2_emissions) AS current_count,",
+    "    ",
+    "    (SELECT count(*) FROM jmizera_gold.co2_gold_fact_co2_emissions TIMESTAMP AS OF (current_timestamp() - INTERVAL 1 DAY)) AS past_count",
+    ")"
+  ]
+}

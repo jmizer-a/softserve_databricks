@@ -1,0 +1,732 @@
+{
+  "datasets": [
+    {
+      "name": "8ecbee82",
+      "displayName": "fact_co2_emissions",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.jmizera_gold.fact_co2_emissions",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          },
+          {
+            "name": "total_co2",
+            "expr": "SUM(co2)",
+            "displayName": "Total CO2"
+          },
+          {
+            "name": "total_co2_growth_abs",
+            "expr": "SUM(co2_growth_abs)",
+            "displayName": "Total CO2 Growth"
+          },
+          {
+            "name": "total_gdp",
+            "expr": "SUM(gdp)",
+            "displayName": "Total GDP"
+          },
+          {
+            "name": "total_population",
+            "expr": "SUM(population)",
+            "displayName": "Total Population"
+          }
+        ]
+      }
+    },
+    {
+      "name": "d9a606a1",
+      "displayName": "dim_time",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.jmizera_gold.dim_time",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          },
+          {
+            "name": "max_year",
+            "expr": "MAX(year)",
+            "displayName": "Max Year"
+          }
+        ]
+      }
+    },
+    {
+      "name": "5252377f",
+      "displayName": "dim_country",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.jmizera_gold.dim_country",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "relationshipGraphs": [
+    {
+      "sources": [
+        {
+          "name": "fact_co2_emissions",
+          "datasetName": "8ecbee82"
+        },
+        {
+          "name": "dim_time",
+          "datasetName": "d9a606a1"
+        },
+        {
+          "name": "dim_country",
+          "datasetName": "5252377f"
+        }
+      ],
+      "relationships": [
+        {
+          "name": "relationship_0",
+          "from": "fact_co2_emissions",
+          "to": "dim_country",
+          "on": "`fact_co2_emissions`.`country_id` = `dim_country`.`country_id`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        },
+        {
+          "name": "relationship_1",
+          "from": "fact_co2_emissions",
+          "to": "dim_time",
+          "on": "`fact_co2_emissions`.`year_id` = `dim_time`.`year_id`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "a4fe8170",
+      "displayName": "bi_dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "dba64622",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_country__country",
+                      "expression": "`dim_country`.`country`"
+                    },
+                    {
+                      "name": "dim_time__year",
+                      "expression": "`dim_time`.`year`"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {},
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "dim_time__year",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "dim_country__country",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "total_co2_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total CO2 Emissions"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "countries_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(dim_country__count)",
+                      "expression": "MEASURE(`dim_country`.`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Number of Countries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(dim_country__count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "latest_year_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(dim_time__max_year)",
+                      "expression": "MEASURE(`dim_time`.`max_year`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Latest Year"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(dim_time__max_year)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "top_emitters_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    },
+                    {
+                      "name": "dim_country__country",
+                      "expression": "`dim_country`.`country`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top CO2 Emitters",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "dim_country__country",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "co2_share_pie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    },
+                    {
+                      "name": "dim_country__country",
+                      "expression": "`dim_country`.`country`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "CO2 Share by Country"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "dim_country__country",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 12,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "co2_growth_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_country__country",
+                      "expression": "`dim_country`.`country`"
+                    },
+                    {
+                      "name": "dim_time__year",
+                      "expression": "`dim_time`.`year`"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2_growth_abs)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2_growth_abs`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "CO2 Growth Over Time"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "dim_time__year",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2_growth_abs)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "dim_country__country",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "co2_by_decade_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_time__decade",
+                      "expression": "`dim_time`.`decade`"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "CO2 by Decade"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "dim_time__decade",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(fact_co2_emissions__total_co2)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "emissions_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_country__country",
+                      "expression": "`dim_country`.`country`"
+                    },
+                    {
+                      "name": "dim_time__year",
+                      "expression": "`dim_time`.`year`"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_co2)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_co2`)"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_gdp)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_gdp`)"
+                    },
+                    {
+                      "name": "measure(fact_co2_emissions__total_population)",
+                      "expression": "MEASURE(`fact_co2_emissions`.`total_population`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Emissions Detail"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "dim_country__country"
+                  },
+                  {
+                    "fieldName": "dim_time__year"
+                  },
+                  {
+                    "fieldName": "measure(fact_co2_emissions__total_co2)"
+                  },
+                  {
+                    "fieldName": "measure(fact_co2_emissions__total_gdp)"
+                  },
+                  {
+                    "fieldName": "measure(fact_co2_emissions__total_population)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "country_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1a27aded91b40ab372209de4f4122/datasets/01f1a27b23c61372b882462762eec722_country",
+                "query": {
+                  "datasetName": "5252377f",
+                  "fields": [
+                    {
+                      "name": "country",
+                      "expression": "`country`"
+                    },
+                    {
+                      "name": "country_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Country",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "country",
+                    "queryName": "dashboards/01f1a27aded91b40ab372209de4f4122/datasets/01f1a27b23c61372b882462762eec722_country"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "year",
+            "queries": [
+              {
+                "name": "dashboards/01f1a27aded91b40ab372209de4f4122/datasets/01f1a27af57f1c958aa62f0410606dcc_year",
+                "query": {
+                  "datasetName": "d9a606a1",
+                  "fields": [
+                    {
+                      "name": "year",
+                      "expression": "`year`"
+                    },
+                    {
+                      "name": "year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Year",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "year",
+                    "queryName": "dashboards/01f1a27aded91b40ab372209de4f4122/datasets/01f1a27af57f1c958aa62f0410606dcc_year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
