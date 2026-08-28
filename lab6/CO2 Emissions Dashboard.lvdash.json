@@ -5,7 +5,7 @@
       "displayName": "fact_co2_emissions",
       "config": {
         "version": "1.1",
-        "source": "workspace.jmizera_gold.fact_co2_emissions",
+        "source": "dbr_dev.jmizera_gold.co2_gold_fact_co2_emissions",
         "dimensions": [
           {
             "expr": "source.*"
@@ -46,7 +46,7 @@
       "displayName": "dim_time",
       "config": {
         "version": "1.1",
-        "source": "workspace.jmizera_gold.dim_time",
+        "source": "dbr_dev.jmizera_gold.co2_gold_dim_time",
         "dimensions": [
           {
             "expr": "source.*"
@@ -72,7 +72,7 @@
       "displayName": "dim_country",
       "config": {
         "version": "1.1",
-        "source": "workspace.jmizera_gold.dim_country",
+        "source": "dbr_dev.jmizera_gold.co2_gold_dim_country",
         "dimensions": [
           {
             "expr": "source.*"
